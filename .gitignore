@@ -1,0 +1,22 @@
+# Gradle
+.gradle/
+build/
+out/
+
+# IntelliJ IDEA
+.idea/
+.kotlin/
+*.iml
+*.iws
+*.ipr
+
+# Kotlin
+*.class
+*.jar
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+.claude/

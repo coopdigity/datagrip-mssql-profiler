@@ -1,0 +1,61 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. Cannot be changed between the plugin versions. -->
+    <id>com.github.sqlserverprofiler</id>
+
+    <!-- Public plugin name should be written in Title Case. -->
+    <name>SQL Server Profiler</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <vendor email="your-email@example.com" url="https://github.com/yourusername/datagrip-sqlserver-profiler">Your Name</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Simple HTML elements (text formatting, paragraphs, and lists) can be added inside of <![CDATA[ ]]> tag.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/plugin-overview-page.html#plugin-description -->
+    <description><![CDATA[
+    SQL Server Profiler for DataGrip using Extended Events.<br/>
+    <br/>
+    <b>Features:</b>
+    <ul>
+      <li>Real-time SQL Server query profiling</li>
+      <li>Capture batch executions, stored procedures, and connections</li>
+      <li>Display query text, duration, CPU time, reads, and session info</li>
+      <li>Support for both on-premises SQL Server and Azure SQL Database</li>
+      <li>Filter events by database, application, or query text</li>
+    </ul>
+    <br/>
+    Based on SQL Server Extended Events (XEvents) - the modern replacement for SQL Trace.
+  ]]></description>
+
+    <!-- Product and plugin compatibility requirements.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.database</depends>
+
+    <!-- Extension points defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Register the profiler tool window -->
+        <toolWindow
+                id="SQL Server Profiler"
+                anchor="bottom"
+                factoryClass="com.github.sqlserverprofiler.toolwindow.ProfilerToolWindowFactory"
+                icon="AllIcons.Toolwindows.ToolWindowDatabase"/>
+
+        <!-- Register the profiler service -->
+        <projectService
+                serviceImplementation="com.github.sqlserverprofiler.services.ProfilerService"/>
+    </extensions>
+
+    <actions>
+        <!-- Add action to start profiling -->
+        <action
+                id="SqlServerProfiler.StartProfiling"
+                class="com.github.sqlserverprofiler.actions.StartProfilingAction"
+                text="Start SQL Server Profiling"
+                description="Start profiling SQL Server queries using Extended Events"
+                icon="AllIcons.Actions.Execute">
+            <add-to-group group-id="DatabaseViewPopupMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>

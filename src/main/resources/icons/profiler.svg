@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 13 13">
+  <!-- Light theme icon - darker colors -->
+  <rect x="1" y="1" width="11" height="11" fill="none" stroke="#6E6E6E" stroke-width="1"/>
+  <line x1="1" y1="4.5" x2="12" y2="4.5" stroke="#6E6E6E" stroke-width="1"/>
+  <line x1="1" y1="8" x2="12" y2="8" stroke="#6E6E6E" stroke-width="1"/>
+  <circle cx="3.5" cy="2.75" r="0.6" fill="#6E6E6E"/>
+  <circle cx="6.5" cy="2.75" r="0.6" fill="#6E6E6E"/>
+  <circle cx="9.5" cy="2.75" r="0.6" fill="#6E6E6E"/>
+</svg>
