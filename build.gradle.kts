@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "com.github.sqlserverprofiler"
-version = "1.0.32"
+version = "1.0.45"
 
 repositories {
     mavenCentral()
